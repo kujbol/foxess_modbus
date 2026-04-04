@@ -62,6 +62,7 @@ class InverterModel(StrEnum):
 
     P3_SMART = "P3_SMART"
     P3_PRO = "P3_PRO"
+
     EVO = "EVO"
 
 

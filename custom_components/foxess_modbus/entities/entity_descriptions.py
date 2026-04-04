@@ -2776,12 +2776,12 @@ def _configuration_entities() -> Iterable[EntityFactory]:
         validate=[Range(0, 100)],
     )
 
-    # Register 46616+46617: Export Power Limit (I32 in watts, KH_133 only)
+    # Register 46616+46617: Export Power Limit (I32 in watts, KH_133 and H3_PRO_SET)
     # Address list order [46617, 46616]: low-word register first (controller.read() convention)
     yield ModbusSensorDescription(
         key="export_power_limit",
         addresses=[
-            ModbusAddressesSpec(holding=[46617, 46616], models=Inv.KH_133),
+            ModbusAddressesSpec(holding=[46617, 46616], models=Inv.KH_133 | Inv.H3_PRO_SET | Inv.KUARA_H3),
         ],
         name="Export Power Limit",
         device_class=SensorDeviceClass.POWER,
@@ -2793,7 +2793,7 @@ def _configuration_entities() -> Iterable[EntityFactory]:
     yield ModbusNumberDescription(
         key="export_power_limit",
         addresses=[
-            ModbusAddressesSpec(holding=[46617, 46616], models=Inv.KH_133),
+            ModbusAddressesSpec(holding=[46617, 46616], models=Inv.KH_133 | Inv.H3_PRO_SET | Inv.KUARA_H3),
         ],
         name="Export Power Limit",
         mode=NumberMode.BOX,
@@ -2806,12 +2806,12 @@ def _configuration_entities() -> Iterable[EntityFactory]:
         validate=[Range(0, 99999)],
     )
 
-    # Register 46501+46502: Import Power Limit (I32 in watts, KH_133 only)
+    # Register 46501+46502: Import Power Limit (I32 in watts, KH_133 and H3_PRO_SET)
     # Address list order [46502, 46501]: low-word register first (controller.read() convention)
     yield ModbusSensorDescription(
         key="import_power_limit",
         addresses=[
-            ModbusAddressesSpec(holding=[46502, 46501], models=Inv.KH_133),
+            ModbusAddressesSpec(holding=[46502, 46501], models=Inv.KH_133 | Inv.H3_PRO_SET | Inv.KUARA_H3),
         ],
         name="Import Power Limit",
         device_class=SensorDeviceClass.POWER,
@@ -2823,7 +2823,7 @@ def _configuration_entities() -> Iterable[EntityFactory]:
     yield ModbusNumberDescription(
         key="import_power_limit",
         addresses=[
-            ModbusAddressesSpec(holding=[46502, 46501], models=Inv.KH_133),
+            ModbusAddressesSpec(holding=[46502, 46501], models=Inv.KH_133 | Inv.H3_PRO_SET | Inv.KUARA_H3),
         ],
         name="Import Power Limit",
         mode=NumberMode.BOX,
