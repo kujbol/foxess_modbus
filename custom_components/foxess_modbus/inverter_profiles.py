@@ -88,11 +88,6 @@ H3_PRO_REGISTERS = SpecialRegisterConfig(
     invalid_register_ranges=[(37633, 37699), (41001, 41006), (41012, 41013), (41015, 41015)],
     individual_read_register_ranges=[(41000, 41999)],
 )
-# P3 firmware version registers used to cause modbus timeouts on older firmwares, but are now fully supported.
-P3_PRO_REGISTERS = SpecialRegisterConfig(
-    invalid_register_ranges=[(37633, 37699), (41001, 41006), (41012, 41013), (41015, 41015)],
-    individual_read_register_ranges=[(41000, 41999)],
-)
 # See https://github.com/nathanmarlor/foxess_modbus/discussions/792
 # All the 410xx register are not specified within the document version V1.05.03.00
 H3_SMART_REGISTERS = SpecialRegisterConfig(
@@ -448,7 +443,7 @@ _INVERTER_PROFILES_LIST = [
         ConnectionType.AUX,
         RegisterType.HOLDING,
         versions={Version(1, 22): Inv.H3_PRO_PRE122, None: Inv.H3_PRO_122},
-        special_registers=P3_PRO_REGISTERS,
+        special_registers=H3_PRO_REGISTERS,
     ),
     # E.g. H3-Pro-20.0
     InverterModelProfile(InverterModel.H3_PRO, r"^H3-Pro-([\d\.]+)").add_connection_type(
